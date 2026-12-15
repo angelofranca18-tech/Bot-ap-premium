@@ -297,8 +297,8 @@ async def erro_staff(ctx, error):
 @bot.tree.command(name="teste", description="Ver meus cargos")
 async def teste(interaction: discord.Interaction):
         m = interaction.user
-    guild = interaction.guild
-    try:
+        guild = interaction.guild
+        try:
         guild = await bot.fetch_guild(guild.id)
         m = await guild.fetch_member(interaction.user.id)
     except Exception:
