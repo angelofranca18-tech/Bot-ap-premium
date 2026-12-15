@@ -36,10 +36,7 @@ def salvar(dados):
     with open("config_premium.json", "w") as f:
         json.dump(dados, f, indent=4)
 def is_staff(member, guild=None):
-    if guild is not None:
-        real = guild.get_member(member.id)
-        if real is not None:
-            member = real
+   
     if guild is not None and member.id == guild.owner_id:
         return True
     try:
