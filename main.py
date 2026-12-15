@@ -294,6 +294,12 @@ async def kick(ctx, membro: discord.Member, *, motivo="Sem motivo"):
 async def erro_staff(ctx, error):
     if isinstance(error, commands.MissingPermissions):
         await ctx.send("❌ Só STAFF pode usar esse comando!")
-
+@bot.tree.command(name="teste", description="Ver meus cargos")
+async def teste(interaction: discord.Interaction):
+    m = interaction.guild.get_member(interaction.user.id)
+    if m is None:
+        return await interaction.response.send_message(f"Bot não achou tu como membro! Teu ID: {interaction.user.id} | Dono: {interaction.guild.owner_id}", ephemeral=True)
+    cargos = ", ".join([r.name for r in m.roles])
+    await interaction.response.send_message(f"Teu ID: {m.id}\nDono: {interaction.guild.owner_id}\nTeus cargos: {cargos}\nADM? {m.guild_permissions.administrator}\nGerenciar? {m.guild_permissions.manage_guild}", ephemeral=True)
 keep_alive()
 bot.run(os.getenv("TOKEN"))
