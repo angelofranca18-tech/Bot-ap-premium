@@ -77,7 +77,7 @@ class NomeBotModal(discord.ui.Modal, title="Mudar Nome do Bot"):
     nome = discord.ui.TextInput(label="Novo nome do bot", placeholder="Ex: AP STORE Premium", max_length=32)
     async def on_submit(self, interaction):
         try:
-            await bot.user.edit(username=self.nome.value)
+            await interaction.guild.me.edit(nick=self.nome.value)
             await interaction.response.send_message(f"✅ Nome do bot mudado para **{self.nome.value}**!", ephemeral=True)
         except Exception as e:
             await interaction.response.send_message(f"❌ Não consegui. O Discord só deixa 2 trocas por hora.\nErro: {e}", ephemeral=True)
@@ -92,7 +92,7 @@ class FotoBotModal(discord.ui.Modal, title="Mudar Foto do Bot"):
                     if resp.status != 200:
                         return await interaction.followup.send("❌ Não consegui baixar essa imagem. Vê se o link tá certinho.", ephemeral=True)
                     dados = await resp.read()
-            await bot.user.edit(avatar=dados)
+            await interaction.guild.me.edit(avatar=dados)
             await interaction.followup.send("✅ Foto do bot mudada!", ephemeral=True)
         except Exception as e:
             await interaction.followup.send(f"❌ Erro: {e}", ephemeral=True)
