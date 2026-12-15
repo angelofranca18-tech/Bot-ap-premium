@@ -296,7 +296,7 @@ async def erro_staff(ctx, error):
         await ctx.send("❌ Só STAFF pode usar esse comando!")
 @bot.tree.command(name="teste", description="Ver meus cargos")
 async def teste(interaction: discord.Interaction):
-    m = await interaction.guild.fetch_member(interaction.user.id)
+    m = interaction.user
     if m is None:
         return await interaction.response.send_message(f"Bot não achou tu como membro! Teu ID: {interaction.user.id} | Dono: {interaction.guild.owner_id}", ephemeral=True)
     cargos = ", ".join([r.name for r in m.roles])
