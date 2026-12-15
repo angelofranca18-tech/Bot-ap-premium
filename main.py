@@ -1,3 +1,4 @@
+import os
 import discord
 from discord.ext import commands
 import json
@@ -269,4 +270,4 @@ async def erro_staff(ctx, error):
     if isinstance(error, commands.MissingPermissions):
         await ctx.send("❌ Só STAFF pode usar esse comando!")
 
-bot.run("MTU4MjE5NTM2Mjc0MTg4NzA2OA.G71zne.erg6fpP15HqUVRdNmcOwT3_qH6nLVN5-SiByGE")
+bot.run(os.getenv("TOKEN"))
