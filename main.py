@@ -301,9 +301,9 @@ async def teste(interaction: discord.Interaction):
         try:
             guild = await bot.fetch_guild(guild.id)
             m = await guild.fetch_member(interaction.user.id)
-    except Exception:
-        pass
-    cargos = ", ".join([r.name for r in getattr(m, "roles", [])])
+        except Exception:
+            pass
+        cargos = ", ".join([r.name for r in getattr(m, "roles", [])])
     await interaction.response.send_message(f"Teu ID: {m.id}\nDono: {guild.owner_id}\nTeus cargos: {cargos}\nADM? {m.guild_permissions.administrator}\nGerenciar? {m.guild_permissions.manage_guild}", ephemeral=True)
 keep_alive()
 bot.run(os.getenv("TOKEN"))
