@@ -246,7 +246,7 @@ async def fechar(ctx):
 async def config_slash(interaction: discord.Interaction):
         if not is_staff(interaction.user, interaction.guild):
             return await interaction.response.send_message("❌ Sem permissão.", ephemeral=True)
-    embed = discord.Embed(title="⚙️ Painel de Configuração", description=f"Título: {CONFIG['titulo']}\nMensagem: {CONFIG['painel_msg']}", color=CONFIG["cor"])
+        embed = discord.Embed(title="⚙️ Painel de Configuração", description=f"Título: {CONFIG['titulo']}\nMensagem: {CONFIG['painel_msg']}", color=CONFIG["cor"])
     await interaction.response.send_message(embed=embed, view=ConfigView(), ephemeral=True)
 
 @bot.command()
