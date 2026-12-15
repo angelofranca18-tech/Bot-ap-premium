@@ -299,8 +299,8 @@ async def teste(interaction: discord.Interaction):
         m = interaction.user
         guild = interaction.guild
         try:
-        guild = await bot.fetch_guild(guild.id)
-        m = await guild.fetch_member(interaction.user.id)
+            guild = await bot.fetch_guild(guild.id)
+            m = await guild.fetch_member(interaction.user.id)
     except Exception:
         pass
     cargos = ", ".join([r.name for r in getattr(m, "roles", [])])
