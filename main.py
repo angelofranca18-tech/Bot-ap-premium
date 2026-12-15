@@ -5,6 +5,19 @@ import json
 import discord
 from discord.ext import commands
 import aiohttp
+from flask import Flask
+from threading import Thread
+app = Flask('')
+@app.route('/')
+def home():
+    return "Bot online!"
+
+def run():
+    app.run(host='0.0.0.0', port=int(os.environ.get("PORT", 8080)))
+
+def keep_alive():
+    t = Thread(target=run)
+    t.start()
 intents = discord.Intents.all()
 bot = commands.Bot(command_prefix="!", intents=intents)
 
@@ -270,4 +283,5 @@ async def erro_staff(ctx, error):
     if isinstance(error, commands.MissingPermissions):
         await ctx.send("❌ Só STAFF pode usar esse comando!")
 
+keep_alive()
 bot.run(os.getenv("TOKEN"))
