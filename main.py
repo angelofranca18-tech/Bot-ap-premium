@@ -35,14 +35,26 @@ def carregar():
 def salvar(dados):
     with open("config_premium.json", "w") as f:
         json.dump(dados, f, indent=4)
-def is_staff(member):
-    if member.guild_permissions.administrator:
+def is_staff(member, guild=None):
+    if guild is not None:
+        real = guild.get_member(member.id)
+        if real is not None:
+            member = real
+    if guild is not None and member.id == guild.owner_id:
         return True
-    if member.guild_permissions.manage_guild:
-        return True
-    for role in member.roles:
-        if role.name.lower() in ["staff", "admin", "adm", "mod", "suporte"]:
+    try:
+        if member.guild_permissions.administrator:
             return True
+        if member.guild_permissions.manage_guild:
+            return True
+    except:
+        pass
+    try:
+        for role in member.roles:
+            if role.name.lower() in ["staff", "admin", "adm", "mod", "suporte", "dono"]:
+                return True
+    except:
+        pass
     return False
 # --- MODAIS (janelinhas que abrem) ---
 
@@ -232,7 +244,7 @@ async def fechar(ctx):
 # ===== MENU SÓ PRO STAFF =====
 @bot.tree.command(name="config", description="⚙️ Abrir painel de configuração Premium")
 async def config_slash(interaction: discord.Interaction):
-    if not is_staff(interaction.user):
+        if not is_staff(interaction.user, interaction.guild):
         return await interaction.response.send_message("❌ Sem permissão.", ephemeral=True)
     embed = discord.Embed(title="⚙️ Painel de Configuração", description=f"Título: {CONFIG['titulo']}\nMensagem: {CONFIG['painel_msg']}", color=CONFIG["cor"])
     await interaction.response.send_message(embed=embed, view=ConfigView(), ephemeral=True)
